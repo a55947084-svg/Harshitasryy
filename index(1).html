@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eff0">
+<meta name="description" content="A thoughtful little apology note for Harshit.">
+<title>A Little Note for Harshit</title>
+<style>
+:root{
+  --ink:#443743; --muted:#786d78; --rose:#bd8293; --deep:#965d76;
+  --cream:#fcf8f3; --pink:#f4e4e8; --lav:#e9e5ee; --butter:#f7efdf;
+  --blue:#e6eef0; --line:rgba(151,111,128,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden; color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(238,211,218,.62),transparent 29%),
+    radial-gradient(ellipse at 92% 20%,rgba(222,218,231,.68),transparent 30%),
+    radial-gradient(ellipse at 15% 92%,rgba(245,232,208,.48),transparent 27%),
+    linear-gradient(135deg,#faf5ef,#f8eff1 48%,#f2eff6);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;z-index:0;
+  background-image:radial-gradient(#bd8c9c 1px,transparent 1px);
+  background-size:27px 27px;mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+.wrap{position:relative;z-index:1;min-height:100vh;padding:28px 16px 42px;display:flex;align-items:center;justify-content:center}
+.frame{
+  width:min(100%,720px);position:relative;padding:clamp(24px,6vw,54px);
+  border:1px solid rgba(169,105,128,.42);border-radius:30px;
+  background:rgba(255,252,248,.84);backdrop-filter:blur(12px);
+  box-shadow:0 24px 80px rgba(117,73,99,.12),inset 0 0 0 7px rgba(255,255,255,.55);
+  text-align:center;overflow:hidden;
+}
+.frame:before{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:23px;pointer-events:none}
+.corner{position:absolute;color:#c47f93;font-size:22px;opacity:.85}
+.c1{top:25px;left:28px}.c2{top:25px;right:28px}.c3{bottom:25px;left:28px}.c4{bottom:25px;right:28px}
+.topline{font:600 10px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b36c83}
+.sparkle{font-size:28px;margin:14px 0 6px;animation:float 3.2s ease-in-out infinite}
+h1{font-size:clamp(38px,8vw,66px);font-weight:normal;line-height:1.03;margin:12px 0 12px;letter-spacing:-.035em}
+h1 span{color:var(--deep);font-style:italic}
+.sub{font-size:clamp(16px,3.5vw,21px);font-style:italic;color:#a56d83;margin:0 auto 26px}
+.intro{max-width:470px;margin:0 auto 28px;font:14px/1.8 Arial,sans-serif;color:var(--muted)}
+.seal{
+  width:112px;height:112px;border-radius:50%;border:1px solid rgba(175,103,132,.35);
+  background:linear-gradient(145deg,#fff,#ffe2e9);box-shadow:0 10px 28px rgba(171,99,129,.16);
+  display:grid;place-items:center;margin:0 auto 20px;position:relative;
+  animation:float 4s ease-in-out infinite;
+}
+.seal:before{content:"";position:absolute;inset:7px;border:1px dashed rgba(175,103,132,.45);border-radius:50%}
+.seal.opening{animation:sealOpen .85s cubic-bezier(.2,.9,.2,1) both}
+.music{display:none;max-width:470px;margin:22px auto 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.72);text-align:left;box-shadow:0 10px 28px rgba(95,68,87,.07)}
+.music.show{display:block;animation:letterIn .7s ease both}
+.music-title{font:600 10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a46e82;margin:0 0 8px}
+.music-caption{font:italic 14px Georgia,serif;color:#655565;margin:0 0 12px}
+.player-wrap{overflow:hidden;border-radius:12px;background:#eee7e8;aspect-ratio:16/9}
+.player-wrap iframe{display:block;width:100%;height:100%;border:0}
+.fallback{font:12px/1.6 Arial,sans-serif;color:#897a87;margin:10px 0 0}
+.fallback a{color:#945b76;text-decoration:underline;text-underline-offset:3px}
+.seal span{font-size:36px}
+.primary{
+  appearance:none;border:0;border-radius:999px;padding:15px 27px;color:white;cursor:pointer;
+  background:linear-gradient(100deg,#bd6e87,#a76eaa 55%,#8298c7);
+  font:600 13px Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 10px 24px rgba(159,83,126,.25);transition:transform .2s,box-shadow .2s;
+}
+.primary:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(159,83,126,.3)}
+.primary:active{transform:scale(.98)}
+.tiny{font:11px/1.6 Arial,sans-serif;color:#a18b98;margin:18px 0 0}
+.letter{display:none;text-align:left;max-width:520px;margin:30px auto 0;padding:25px 25px 22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,245,247,.9));box-shadow:0 14px 36px rgba(126,79,104,.09)}
+.letter.show{display:block;animation:letterIn .75s cubic-bezier(.2,.8,.2,1) both}
+.letter .label{font:600 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b36c83;text-align:center;margin-bottom:17px}
+.letter p{font:14px/1.9 Arial,sans-serif;color:#655668;margin:0 0 14px}
+.signature{font:italic 20px Georgia,serif;color:#a85e7b;text-align:right;margin-top:18px}
+.after{display:none;text-align:center;margin:24px auto 0;animation:letterIn .7s ease both}
+.after.show{display:block}
+.bigSorry{font-size:clamp(42px,10vw,72px);font-weight:normal;color:#a64f72;letter-spacing:-.04em;text-shadow:0 5px 0 #f7d8e2,0 12px 28px rgba(158,78,113,.2);animation:pop .8s cubic-bezier(.16,1.4,.4,1) both}
+.after p{font:italic 15px/1.7 Georgia,serif;color:#9a6e85;margin:5px 0}
+.footer{font:11px Arial,sans-serif;letter-spacing:.12em;color:#a28c99;margin-top:34px}
+.petal{position:fixed;top:-30px;z-index:5;pointer-events:none;font-size:18px;animation:fall linear forwards;filter:drop-shadow(0 2px 2px #e9c6d2)}
+.floaties{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.floaty{position:absolute;opacity:.55;animation:drift 6s ease-in-out infinite}
+.f1{left:9%;top:28%;font-size:18px}.f2{right:9%;top:42%;font-size:22px;animation-delay:-2s}.f3{left:15%;bottom:18%;font-size:15px;animation-delay:-3s}.f4{right:15%;bottom:16%;font-size:17px;animation-delay:-1s}
+@keyframes sealOpen{0%{transform:rotate(0) scale(1)}35%{transform:rotate(-12deg) scale(1.12)}65%{transform:rotate(8deg) scale(1.08)}100%{transform:rotate(0) scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(12deg)}}
+@keyframes letterIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.25) rotate(-12deg)}65%{opacity:1;transform:scale(1.12) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}
+@media(max-width:480px){.wrap{padding:14px 10px}.frame{padding:34px 20px;border-radius:24px}.letter{padding:20px 17px}.corner{font-size:17px}.c1{left:19px;top:19px}.c2{right:19px;top:19px}.c3{left:19px;bottom:19px}.c4{right:19px;bottom:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="frame">
+    <div class="floaties" aria-hidden="true">
+      <span class="floaty f1">✧</span><span class="floaty f2">♡</span>
+      <span class="floaty f3">✦</span><span class="floaty f4">✿</span>
+    </div>
+    <span class="corner c1">✦</span><span class="corner c2">✧</span>
+    <span class="corner c3">♡</span><span class="corner c4">✦</span>
+
+    <div class="topline">A little note, made with care</div>
+    <div class="sparkle">✿</div>
+    <h1>For <span>Harshit</span></h1>
+    <p class="sub">a small apology from me ♡</p>
+    <p class="intro">Some apologies deserve more than a quick message. So here's a little note, written sincerely and with respect.</p>
+    <div class="seal" id="seal" aria-hidden="true"><span>💌</span></div>
+    <button class="primary" id="open" type="button" aria-expanded="false">Open my little apology ♡</button>
+    <p class="tiny">A little patience, a little honesty, and a heartfelt sorry.</p>
+
+    <section class="music" id="music" aria-label="Song player">
+      <p class="music-title">A little soundtrack</p>
+      <p class="music-caption">“Dooron Dooron” · starting from 2:49</p>
+      <div class="player-wrap" id="playerWrap"></div>
+      <p class="fallback">If the player does not start, <a href="https://www.youtube.com/watch?v=9T-Zbxg9X_4&t=169s" target="_blank" rel="noopener">open the song from 2:49 on YouTube</a>.</p>
+    </section>
+
+    <section class="letter" id="letter" aria-live="polite">
+      <div class="label">Please read when you have a moment</div>
+      <p>I know I've disappointed you repeatedly by saying I'll come the next day and then not showing up. I understand why you're upset, and I'm genuinely sorry for not keeping my word.</p>
+      <p>I never wanted you to feel that I take your time, patience, or efforts for granted. I really do value your guidance, and I feel bad that my repeated absences may have made you think otherwise.</p>
+      <p>Today, my grandmother's health became worse and there was an unexpected situation at home, so I couldn't make it. I should still have communicated properly, and I'm sorry I left you disappointed again.</p>
+      <p>I don't want to make another promise just to make things sound better. I'd rather show you through my actions and be more consistent from now on.</p>
+      <p>Thank you for being patient with me. I understand if you're still upset; I just wanted you to know that this apology is sincere.</p>
+      <div class="signature">With respect, and a genuine sorry ♡</div>
+    </section>
+
+    <section class="after" id="after" aria-live="polite">
+      <div class="bigSorry">SORRYYY ♡</div>
+      <p>Not just words — I'll try to do better.</p>
+    </section>
+    <div class="footer">MADE WITH SINCERITY · NOT JUST WORDS</div>
+  </main>
+</div>
+<script>
+const openBtn=document.getElementById('open');
+const letter=document.getElementById('letter');
+const after=document.getElementById('after');
+const seal=document.getElementById('seal');
+const music=document.getElementById('music');
+const playerWrap=document.getElementById('playerWrap');
+let songStarted=false;
+function startSong(){
+  if(songStarted) return;
+  songStarted=true;
+  const frame=document.createElement('iframe');
+  frame.title='Dooron Dooron, starting at 2 minutes 49 seconds';
+  frame.src='https://www.youtube-nocookie.com/embed/9T-Zbxg9X_4?start=169&autoplay=1&playsinline=1&rel=0&modestbranding=1';
+  frame.allow='autoplay; encrypted-media; picture-in-picture; web-share';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.allowFullscreen=true;
+  playerWrap.appendChild(frame);
+  music.classList.add('show');
+}
+function petals(){
+  const symbols=['♡','✿','✦','❀','·'];
+  for(let i=0;i<34;i++){
+    const el=document.createElement('span');
+    el.className='petal';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.setProperty('--drift',(Math.random()*180-90)+'px');
+    el.style.animationDuration=(3.2+Math.random()*3.2)+'s';
+    el.style.animationDelay=(Math.random()*.8)+'s';
+    el.style.color=['#c66e83','#b18ab8','#d5a65c','#8da9bc'][Math.floor(Math.random()*4)];
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),7500);
+  }
+}
+openBtn.addEventListener('click',()=>{
+  const isOpen=letter.classList.toggle('show');
+  openBtn.setAttribute('aria-expanded',String(isOpen));
+  openBtn.textContent=isOpen?'Close my note':'Tap to open my apology';
+  if(isOpen){seal.classList.add('opening');after.classList.add('show');petals();startSong();setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'nearest'}),180);}
+  else{after.classList.remove('show');}
+});
+</script>
+</body>
+</html>
